@@ -62,6 +62,7 @@ export class MegaMenu {
 
     async openMenu(menuName: string, action: 'click' | 'hover' = 'click') {
         const menu = this.locators.megaMenuContainer.getByRole('heading', { name: menuName });
+        await expect(menu).toBeVisible();
         if (action === 'hover') {
             await menu.hover();
         } else {

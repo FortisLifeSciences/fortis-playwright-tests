@@ -17,7 +17,7 @@ export class LoginPage {
     async goto() {
         await this.page.goto('/');
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        this.closePromotionPopup();
+        await this.closePromotionPopup();
         const iframeElement = this.page.locator('#ifrmCookieBanner');
         if (await iframeElement.isVisible()) {
             const frame = this.page.frameLocator('#ifrmCookieBanner');
@@ -31,16 +31,22 @@ export class LoginPage {
         // await UIActions.Actions.click(registrationPage.locators.createAccountButton, 'Create Account Link');
     }
 
-    private async closePromotionPopup() {
-        const closePopup = this.page.locator('#closePopup');
+    async closePromotionPopup() {
+        const popup = this.page.locator('#fortisOverlay');
 
-        // Check if it’s visible
-        if (await closePopup.isVisible()) {
-            await closePopup.click();
-            console.log('Popup closed');
-        } else {
-            console.log('Popup not present, continuing test...');
+        try {
+            await popup.waitFor({ state: 'visible', timeout: 5000 });
+        } catch (error) {
+            if (error instanceof Error && error.name === 'TimeoutError') {
+                return;
+            }
+            throw error;
         }
+
+        await popup.locator('.fwb-close, .fortis-close, [aria-label="Close"]').first().click({
+            timeout: 5000,
+        });
+        await popup.waitFor({ state: 'hidden', timeout: 5000 });
     }
 
     async openRegistrationForm(registrationPage: RegistrationPage) {
@@ -84,10 +90,12 @@ export class LoginPage {
     }
 
     async hoverOnProfileIcon() {
+        await this.closePromotionPopup();
         await UIActions.Actions.hover(this.locators.loginButton);
     }
 
     async clickOnProfileIcon() {
+        await this.closePromotionPopup();
         await UIActions.Actions.click(this.locators.loginButton);
     }
 

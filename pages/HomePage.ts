@@ -16,25 +16,47 @@ export class HomePage {
     async goto() {
         await this.page.goto('/');
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        this.closePromotionPopup();
+        await this.closePromotionPopup();
         const iframeElement = this.page.locator('#ifrmCookieBanner');
         if (await iframeElement.isVisible()) {
             const frame = this.page.frameLocator('#ifrmCookieBanner');
             const declineButton = frame.getByRole('button', { name: 'Decline' });
-            await declineButton.click();
+            await declineButton.click(); 
         }
     }
 
     private async closePromotionPopup() {
-        const closePopup = this.page.locator('#closePopup');
+        // trail code
+        const popup = this.page.locator('#fortisOverlay');
+    const closeButton = popup.locator('.fortis-close');
 
+    try {
+        await popup.waitFor({
+            state: 'visible',
+            timeout: 3000
+        });
+
+        await closeButton.click({
+            timeout: 5000
+        });
+
+        console.log('Promotion popup closed');
+
+    } catch {
+        console.log('Promotion popup not present or not closable, continuing test...');
+    }
+    
+
+
+        /*//const closePopup = this.page.locator('#closePopup');
+         const closePopup = this.page.locator("//button[@class='fortis-close']");
         // Check if it’s visible
         if (await closePopup.isVisible()) {
             await closePopup.click();
             console.log('Popup closed');
         } else {
             console.log('Popup not present, continuing test...');
-        }
+        }*/
     }
 
     async searchAProduct(productName: string) {

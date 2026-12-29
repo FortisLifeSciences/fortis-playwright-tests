@@ -54,7 +54,7 @@ export const locators = {
     },
 
     myAccountPage: {
-        logoutHeading: { type: 'role', value: { role: 'heading', name: 'Log Out' } },
+        logoutButton: { type: 'role', value: { role: 'button', name: 'Log Out' } },
 
     },
 

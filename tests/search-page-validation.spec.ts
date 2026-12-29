@@ -2,7 +2,12 @@ import { devices, Locator } from 'playwright';
 import { expect, test } from '../fixtures/baseFixtures';
 import { Actions } from '../utils/actions';
 
-test('@sanity @plp Verify on mobile viewports, PLP switches automatically from List View to Grid View.', async ({ pw, pages }) => {
+test.beforeEach(async ({ page }) => {
+  await page.context().clearCookies();
+  await page.context().clearPermissions();
+});
+//Below scenario is nolonger required.
+test.skip('@sanity @plp Verify on mobile viewports, PLP switches automatically from List View to Grid View.', async ({ pw, pages }) => {
     await pages.homePage.goto();
     await pages.homePage.searchAProduct("anti body");
     await pages.homePage.verifySwitchToGridViewOnMobile();

@@ -46,10 +46,10 @@ export class MyAccountPage {
     }
 
     async isLoaded(): Promise<boolean> {
-        return await UIActions.Actions.isPresent(this.locators.logoutHeading);
+        return await UIActions.Actions.isPresent(this.locators.logoutButton);
     }
 
     async logout(): Promise<void> {
-        await UIActions.Actions.click(this.locators.logoutHeading, 'Log Out');
+        await UIActions.Actions.click(this.locators.logoutButton, 'Log Out');
     }
 }
