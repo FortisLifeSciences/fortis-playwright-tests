@@ -12,11 +12,13 @@ on:
 permissions:
   contents: write
 
-
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
+
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout automation repo
@@ -31,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
 
       - name: Run Playwright Tests
         env:
@@ -41,9 +43,8 @@ jobs:
         continue-on-error: true
 
       - name: Install Allure CLI
-        run: |
-              sudo apt-get update
-              sudo apt-get install -y allure
+        if: always()
+        run: npm install -g allure-commandline
 
       - name: Generate Allure Report
         if: always()
@@ -54,16 +55,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: allure-report
-          path: allure-report
-      
+          path: allure-report/
+          if-no-files-found: warn
+
       - name: Publish Allure Report to GitHub Pages
-        if: always()
+        if: always() && hashFiles('allure-report/**') != ''
         uses: peaceiris/actions-gh-pages@v4
-        with: 
-             github_token: ${{ secrets.GITHUB_TOKEN }}
-             publish_branch: gh-pages
-             publish_dir: allure-report
-             force_orphan: true
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-report
+          force_orphan: true
 
       - name: Fail job if tests failed
         if: steps.pw.outcome == 'failure'
