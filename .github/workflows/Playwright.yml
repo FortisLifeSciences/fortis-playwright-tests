@@ -1,3 +1,4 @@
+
 name: Playwright Tests with Allure
 
 on:
@@ -8,7 +9,7 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
-    
+
 permissions:
   contents: write
 
@@ -19,6 +20,7 @@ jobs:
 
     permissions:
       contents: write
+      actions: read
 
     steps:
       - name: Checkout automation repo
@@ -35,6 +37,9 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
+      - name: Clean Previous Allure Results
+        run: rm -rf allure-results
+
       - name: Run Playwright Tests
         env:
           BASE_URL: ${{ github.event.client_payload.base_url }}
@@ -50,6 +55,10 @@ jobs:
         if: always()
         run: npm run allure:generate
 
+      - name: Generate Excel Execution Report
+        if: always()
+        run: npm run allure:excel
+
       - name: Upload Allure Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -57,6 +66,34 @@ jobs:
           name: allure-report
           path: allure-report/
           if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload Excel Report
+        id: upload-excel
+        if: always() && hashFiles('reports/Playwright_Execution_Report.xlsx') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fortis-Playwright-Excel-Report
+          path: reports/Playwright_Execution_Report.xlsx
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Display Excel Report Link
+        if: always() && steps.upload-excel.outputs.artifact-url != ''
+        env:
+          EXCEL_URL: ${{ steps.upload-excel.outputs.artifact-url }}
+        run: |
+          echo "=========================================="
+          echo "FORTIS PLAYWRIGHT EXECUTION REPORT"
+          echo "=========================================="
+          echo "Excel Report: $EXCEL_URL"
+          echo "=========================================="
+
+          echo "## Fortis Playwright Execution Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "[Download Excel Testcase Report]($EXCEL_URL)" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Allure HTML report is available in the workflow artifacts." >> $GITHUB_STEP_SUMMARY
 
       - name: Publish Allure Report to GitHub Pages
         if: always() && hashFiles('allure-report/**') != ''
