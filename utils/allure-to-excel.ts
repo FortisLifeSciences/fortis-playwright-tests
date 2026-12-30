@@ -11,6 +11,7 @@ interface AllureLabel {
 interface AllureResult {
   name?: string;
   fullName?: string;
+  historyId?: string;
   status?: string;
   start?: number;
   stop?: number;
@@ -21,37 +22,46 @@ interface AllureResult {
   };
 }
 
+interface TestRecord {
+  module: string;
+  testcase: string;
+  fullName: string;
+  status: string;
+  duration: number;
+  attempts: number;
+  feature: string;
+  story: string;
+  severity: string;
+  failureReason: string;
+  errorDetails: string;
+  project: string;
+  start: number;
+  stop: number;
+}
+
 async function generateExcelReport() {
   const resultsDir = path.resolve('allure-results');
   const reportsDir = path.resolve('reports');
-
-if (!fs.existsSync(reportsDir)) {
-  fs.mkdirSync(reportsDir, { recursive: true });
-}
-
-const outputFile = path.join(
-  reportsDir,
-  'Playwright_Execution_Report.xlsx'
-);
 
   if (!fs.existsSync(resultsDir)) {
     throw new Error('allure-results folder not found');
   }
 
+  fs.mkdirSync(reportsDir, { recursive: true });
+
+  const outputFile = path.join(
+    reportsDir,
+    'Playwright_Execution_Report.xlsx'
+  );
+
   const files = fs.readdirSync(resultsDir)
     .filter(file => file.endsWith('-result.json'));
 
-  const workbook = new ExcelJS.Workbook();
-
-  const summarySheet = workbook.addWorksheet('Execution Summary');
-  const detailSheet = workbook.addWorksheet('Detailed Test Results');
-
-  const results: any[] = [];
+  const groupedResults = new Map<string, TestRecord[]>();
 
   for (const file of files) {
-    const filePath = path.join(resultsDir, file);
-
     try {
+      const filePath = path.join(resultsDir, file);
       const data: AllureResult = JSON.parse(
         fs.readFileSync(filePath, 'utf-8')
       );
@@ -63,12 +73,20 @@ const outputFile = path.join(
         ])
       );
 
+      const project = labels.project || '';
+
+      // historyId normally stays the same across retry attempts.
+      // The project suffix keeps separate browser projects distinct.
+      const identity = data.historyId
+        ? `${data.historyId}::${project}`
+        : `${data.fullName || data.name || file}::${project}::${labels.parentSuite || labels.suite || ''}`;
+
       const duration =
         data.start && data.stop
           ? Number(((data.stop - data.start) / 1000).toFixed(2))
           : 0;
 
-      results.push({
+      const record: TestRecord = {
         module:
           labels.parentSuite ||
           labels.suite ||
@@ -79,16 +97,42 @@ const outputFile = path.join(
         fullName: data.fullName || '',
         status: (data.status || 'unknown').toUpperCase(),
         duration,
+        attempts: 1,
         feature: labels.feature || '',
         story: labels.story || '',
         severity: labels.severity || '',
         failureReason: data.statusDetails?.message || '',
-        errorDetails: data.statusDetails?.trace || ''
-      });
+        errorDetails: data.statusDetails?.trace || '',
+        project,
+        start: data.start || 0,
+        stop: data.stop || data.start || 0
+      };
+
+      if (!groupedResults.has(identity)) {
+        groupedResults.set(identity, []);
+      }
+
+      groupedResults.get(identity)!.push(record);
 
     } catch (error) {
       console.error(`Unable to read ${file}:`, error);
     }
+  }
+
+  // Select the latest attempt for each logical test case.
+  const results: TestRecord[] = [];
+
+  for (const attempts of groupedResults.values()) {
+    attempts.sort((a, b) => {
+      return (a.stop || a.start) - (b.stop || b.start);
+    });
+
+    const finalAttempt = attempts[attempts.length - 1];
+
+    results.push({
+      ...finalAttempt,
+      attempts: attempts.length
+    });
   }
 
   if (results.length === 0) {
@@ -111,13 +155,18 @@ const outputFile = path.join(
     }
   });
 
+  const workbook = new ExcelJS.Workbook();
+
+  const summarySheet = workbook.addWorksheet('Execution Summary');
+  const detailSheet = workbook.addWorksheet('Detailed Test Results');
+
   // Execution Summary
   summarySheet.addRows([
     ['PLAYWRIGHT AUTOMATION EXECUTION REPORT'],
     ['Execution Date', new Date().toLocaleString()],
     [],
     ['Metric', 'Count'],
-    ['Total Test Cases', results.length],
+    ['Total Unique Test Cases', results.length],
     ['Passed', counts.PASSED],
     ['Failed', counts.FAILED],
     ['Broken', counts.BROKEN],
@@ -126,15 +175,21 @@ const outputFile = path.join(
     [
       'Pass Percentage',
       `${((counts.PASSED / results.length) * 100).toFixed(2)}%`
+    ],
+    [
+      'Total Result JSON Files',
+      files.length
     ]
   ]);
 
-  // Detailed Results
+  // Detailed Test Results
   detailSheet.columns = [
     { header: 'Module', key: 'module', width: 25 },
     { header: 'Test Case', key: 'testcase', width: 40 },
     { header: 'Full Test Name', key: 'fullName', width: 45 },
+    { header: 'Project', key: 'project', width: 20 },
     { header: 'Status', key: 'status', width: 15 },
+    { header: 'Attempts', key: 'attempts', width: 12 },
     { header: 'Duration (Seconds)', key: 'duration', width: 20 },
     { header: 'Feature', key: 'feature', width: 25 },
     { header: 'Story', key: 'story', width: 25 },
@@ -143,41 +198,60 @@ const outputFile = path.join(
     { header: 'Error Details', key: 'errorDetails', width: 60 }
   ];
 
-  results.forEach(result => detailSheet.addRow(result));
+  results.forEach(result => {
+    detailSheet.addRow(result);
+  });
 
   // Formatting
-  [summarySheet, detailSheet].forEach(sheet => {
-    sheet.views = [{ state: 'frozen', ySplit: 1 }];
-    sheet.autoFilter = {
-      from: 'A1',
-      to: `${sheet.getColumn(sheet.columnCount).letter}1`
-    };
+  const header = detailSheet.getRow(1);
+  header.font = {
+    bold: true,
+    color: { argb: 'FFFFFFFF' }
+  };
+  header.fill = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FF1F4E78' }
+  };
 
-    sheet.getRow(1).font = {
-      bold: true,
-      color: { argb: 'FFFFFFFF' }
-    };
+  detailSheet.views = [{ state: 'frozen', ySplit: 1 }];
+  detailSheet.autoFilter = {
+    from: 'A1',
+    to: `${detailSheet.getColumn(detailSheet.columnCount).letter}1`
+  };
 
-    sheet.getRow(1).fill = {
-      type: 'pattern',
-      pattern: 'solid',
-      fgColor: { argb: 'FF1F4E78' }
-    };
-  });
+  summarySheet.getRow(1).font = {
+    bold: true,
+    size: 14
+  };
+
+  summarySheet.getRow(4).font = {
+    bold: true,
+    color: { argb: 'FFFFFFFF' }
+  };
+
+  summarySheet.getRow(4).fill = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FF1F4E78' }
+  };
+
+  summarySheet.getColumn(1).width = 32;
+  summarySheet.getColumn(2).width = 25;
 
   // Highlight testcase status
   detailSheet.eachRow((row, rowNumber) => {
     if (rowNumber === 1) return;
 
-    const status = row.getCell(4).value;
+    const status = row.getCell(5).value;
 
     if (status === 'PASSED') {
-      row.getCell(4).font = {
+      row.getCell(5).font = {
         color: { argb: 'FF008000' },
         bold: true
       };
     } else if (status === 'FAILED' || status === 'BROKEN') {
-      row.getCell(4).font = {
+      row.getCell(5).font = {
         color: { argb: 'FFFF0000' },
         bold: true
       };
@@ -187,7 +261,8 @@ const outputFile = path.join(
   await workbook.xlsx.writeFile(outputFile);
 
   console.log('Excel report generated:', outputFile);
-  console.log('Total testcases:', results.length);
+  console.log('Total result JSON files:', files.length);
+  console.log('Unique test cases:', results.length);
 }
 
 generateExcelReport().catch(error => {

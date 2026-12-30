@@ -1,4 +1,5 @@
-import { expect, test } from '../fixtures/baseFixtures.ts';
+//import { expect, test } from '../fixtures/baseFixtures.ts';
+import { expect, test } from '../fixtures/baseFixtures';
 
 test('@wip - Login and order a product', async ({ pw, pages }) => {
 
