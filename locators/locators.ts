@@ -69,6 +69,9 @@ export const locators = {
         productItems: { type: 'css', value: '.productviewstructure .productviewlistItem' },
         newTagDiv: { type: 'css', value: 'div.MuiBox-root.mui-style-10gzxa' },
         searchViewGridorList: { type: 'css', value: 'div.product-list-view, div.product-grid-view' },
+        //sortDropdown: {type: 'role', value: { role: 'combobox',name: 'Sort'}},
+        sortDropdown: { type: 'css', value: 'div[role="combobox"][aria-label="Sort"]' },
+        popupCloseButton: { type: 'role', value: { role: 'button', name: 'Close' } }
     },
 
     productPage: {
