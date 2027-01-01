@@ -1,0 +1,3 @@
+Promotion popup not present, continuing test...
+Cookie banner declined successfully
+[INFO] 2027-01-01T09:22:58.829Z - Clicking on locator('.aa-SubmitButton')

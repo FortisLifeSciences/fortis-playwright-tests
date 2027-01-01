@@ -1,0 +1,11 @@
+Promotion popup not present, continuing test...
+Cookie banner declined successfully
+[INFO] 2027-01-01T09:41:03.908Z - Clicking on Login Button
+[INFO] 2027-01-01T09:41:04.233Z - Clicking on getByRole('textbox', { name: 'Email Address' })
+[INFO] 2027-01-01T09:41:04.412Z - Pressed Tab on getByRole('textbox', { name: 'Email Address' })
+[INFO] 2027-01-01T09:41:04.424Z - Filling 'test@email.com' into getByRole('textbox', { name: 'Email Address' })
+[INFO] 2027-01-01T09:41:04.538Z - Pressed Tab on getByRole('textbox', { name: 'Email Address' })
+[INFO] 2027-01-01T09:41:04.542Z - Clicking on getByRole('textbox', { name: 'Password' })
+[INFO] 2027-01-01T09:41:04.694Z - Pressed Tab on getByRole('textbox', { name: 'Password' })
+[INFO] 2027-01-01T09:41:04.705Z - Filling 'Password@1' into getByRole('textbox', { name: 'Password' })
+[INFO] 2027-01-01T09:41:04.815Z - Pressed Tab on getByRole('textbox', { name: 'Password' })

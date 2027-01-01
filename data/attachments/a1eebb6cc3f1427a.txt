@@ -1,0 +1,217 @@
+Promotion popup not present, continuing test...
+Cookie banner declined successfully
+Promotion popup closed successfully
+[INFO] 2027-01-01T09:19:27.246Z - Clicking on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:19:27.332Z - Filling 'Bethyl' into getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:19:27.445Z - Pressed Enter on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:19:28.921Z - Text "/Products for ".*"/" is present on the page.
+Before sorting: [
+  'BETHYL®\n' +
+    '·\n' +
+    'A300-245A\n' +
+    '\n' +
+    'Rabbit anti-Phospho RPA32 (S4/S8) Antibody\n' +
+    '\n' +
+    'ICC-IF, IHC, IP, WB\n' +
+    'Rabbit\n' +
+    'Unconjugated\n' +
+    'Trial Size Available\n' +
+    'BSA-Free\n' +
+    'Citations (405)\n' +
+    '\n' +
+    '$494.00\n' +
+    '\n' +
+    '100 µl (1000 µg/ml)\n' +
+    '\n' +
+    'Add to Cart',
+  'BETHYL®\n' +
+    '·\n' +
+    'A301-985A\n' +
+    '\n' +
+    'Rabbit anti-BRD4 Antibody\n' +
+    '\n' +
+    'IHC, IP, WB\n' +
+    'Rabbit\n' +
+    'Unconjugated\n' +
+    'Trial Size Available\n' +
+    'BSA-Free\n' +
+    '\n' +
+    '$861.00\n' +
+    '\n' +
+    '100 µl (1000 µg/ml)\n' +
+    '\n' +
+    'Add to Cart',
+  'BETHYL®\n' +
+    '·\n' +
+    'E99-134\n' +
+    '\n' +
+    'Mouse Albumin ELISA Kit\n' +
+    '\n' +
+    'ELISA\n' +
+    'Citations (153)\n' +
+    '\n' +
+    '$626.00\n' +
+    '\n' +
+    '1 x 96 wells\n' +
+    '\n' +
+    'Add to Cart',
+  'BETHYL®\n' +
+    '·\n' +
+    'A300-246A\n' +
+    '\n' +
+    'Rabbit anti-Phospho RPA32 (S33) Antibody\n' +
+    '\n' +
+    'WB\n' +
+    'Rabbit\n' +
+    'Unconjugated\n' +
+    'Trial Size Available\n' +
+    'BSA-Free\n' +
+    'Citations (208)\n' +
+    '\n' +
+    '$494.00\n' +
+    '\n' +
+    '100 µl (1000 µg/ml)\n' +
+    '\n' +
+    'Add to Cart',
+  'BETHYL®\n' +
+    '·\n' +
+    'A303-673A\n' +
+    '\n' +
+    'Rabbit anti-TFEB Antibody\n' +
+    '\n' +
+    'IP, WB\n' +
+    'Rabbit\n' +
+    'Unconjugated\n' +
+    'Trial Size Available\n' +
+    'BSA-Free\n' +
+    'Citations (205)\n' +
+    '\n' +
+    '$464.00\n' +
+    '\n' +
+    '100 µl (1000 µg/ml)\n' +
+    '\n' +
+    'Add to Cart'
+]
+Dropdown locator: sortDropdown
+Dropdown count: 1
+Dropdown HTML before click: <div tabindex="0" role="combobox" aria-controls=":r0:" aria-expanded="false" aria-haspopup="listbox" aria-label="Sort" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall mui-style-182didf">Sort: Relevance</div>
+Dropdown HTML after click: <div tabindex="0" role="combobox" aria-controls=":r0:" aria-expanded="true" aria-haspopup="listbox" aria-label="Sort" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall mui-style-182didf">Sort: Relevance</div>
+Option before click: Featured
+Option HTML: <li class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root MuiMenuItem-gutters mui-style-6mayui" tabindex="-1" role="option" aria-selected="false" data-value="products_relevance">Featured<span class="MuiTouchRipple-root mui-style-w0pj6f"></span></li>
+Dropdown after selection: Sort: Featured
+After sorting: [
+  'NEW!\n' +
+    'BETHYL®\n' +
+    '·\n' +
+    'A700-282-647\n' +
+    '\n' +
+    'Rabbit anti-FOXP3 Recombinant Monoclonal Antibody [BLR282M] AZDye® 647 Conjugated\n' +
+    '\n' +
+    'Flow Cyt\n' +
+    'Rabbit\n' +
+    'AZDye® 647\n' +
+    '\n' +
+    '$525.00\n' +
+    '\n' +
+    '100 µl\n' +
+    '\n' +
+    'Add to Cart',
+  'NEW!\n' +
+    'BETHYL®\n' +
+    '·\n' +
+    'A700-282-488\n' +
+    '\n' +
+    'Rabbit anti-FOXP3 Recombinant Monoclonal Antibody [BLR282M] AZDye® 488 Conjugated\n' +
+    '\n' +
+    'Flow Cyt\n' +
+    'Rabbit\n' +
+    'AZDye® 488\n' +
+    '\n' +
+    '$525.00\n' +
+    '\n' +
+    '100 µl\n' +
+    '\n' +
+    'Add to Cart',
+  'NEW!\n' +
+    'BETHYL®\n' +
+    '·\n' +
+    'A700-098-647\n' +
+    '\n' +
+    'Rabbit anti-STAT3 Recombinant Monoclonal Antibody [BLR098G] AZDye® 647 Conjugated\n' +
+    '\n' +
+    'Flow Cyt\n' +
+    'Rabbit\n' +
+    'AZDye® 647\n' +
+    '\n' +
+    '$525.00\n' +
+    '\n' +
+    '100 µl\n' +
+    '\n' +
+    'Add to Cart',
+  'NEW!\n' +
+    'BETHYL®\n' +
+    '·\n' +
+    'A700-098-488\n' +
+    '\n' +
+    'Rabbit anti-STAT3 Recombinant Monoclonal Antibody [BLR098G] AZDye® 488 Conjugated\n' +
+    '\n' +
+    'Flow Cyt\n' +
+    'Rabbit\n' +
+    'AZDye® 488\n' +
+    '\n' +
+    '$525.00\n' +
+    '\n' +
+    '100 µl\n' +
+    '\n' +
+    'Add to Cart',
+  'NEW!\n' +
+    'BETHYL®\n' +
+    '·\n' +
+    'A700-088-647\n' +
+    '\n' +
+    'Rabbit anti-E-Cadherin Recombinant Monoclonal Antibody [BLR088G] AZDye® 647 Conjugated\n' +
+    '\n' +
+    'Flow Cyt\n' +
+    'Rabbit\n' +
+    'AZDye® 647\n' +
+    '\n' +
+    '$525.00\n' +
+    '\n' +
+    '100 µl\n' +
+    '\n' +
+    'Add to Cart'
+]
+Product order changed: true
+Total products found: 15
+Product 1: NEW!
+BETHYL®
+·
+A700-282-647
+
+Rabbit anti-FOXP3 Recombinant Monoclonal Antibody [BLR282M] AZDye® 647 Conjugated
+
+Flow Cyt
+Rabbit
+AZDye® 647
+
+$525.00
+
+100 µl
+
+Add to Cart
+Product 1 NEW! count: 2
+NEW! found on product 1
+Promotion popup not present, continuing test...
+Cookie banner not displayed or already dismissed.
+Promotion popup not present, continuing test...
+[INFO] 2027-01-01T09:19:52.235Z - Clicking on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:19:52.343Z - Filling 'anti body' into getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:19:52.454Z - Pressed Enter on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:19:53.420Z - Text "/Products for ".*"/" is present on the page.
+Promotion popup not present, continuing test...
+Cookie banner not displayed or already dismissed.
+Promotion popup not present, continuing test...
+[INFO] 2027-01-01T09:20:15.604Z - Clicking on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:20:15.703Z - Filling 'anti body' into getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:20:15.821Z - Pressed Enter on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:20:16.781Z - Text "/Products for ".*"/" is present on the page.

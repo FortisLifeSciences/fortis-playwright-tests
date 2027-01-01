@@ -1,0 +1,7 @@
+[INFO] 2027-01-01T09:19:01.864Z - Clicking on getByRole('button', { name: 'Login' })
+[INFO] 2027-01-01T09:19:02.089Z - Filling 'fn001fort@mailinator.com' into getByRole('textbox', { name: 'Email Address' })
+[INFO] 2027-01-01T09:19:02.181Z - Filling '!SimpleScience25' into getByRole('textbox', { name: 'Password' })
+[INFO] 2027-01-01T09:19:02.260Z - Clicking on getByRole('button', { name: 'Log In' })
+[INFO] 2027-01-01T09:19:08.278Z - Hovered on getByRole('button', { name: 'Login' })
+[INFO] 2027-01-01T09:19:13.406Z - Clicking on getByRole('button', { name: 'Login' })
+[INFO] 2027-01-01T09:19:13.482Z - Clicking on Log Out

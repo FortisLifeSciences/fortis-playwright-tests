@@ -1,0 +1,13 @@
+Promotion popup not present, continuing test...
+Cookie banner declined successfully
+Promotion popup closed successfully
+[INFO] 2027-01-01T09:20:28.990Z - Clicking on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:20:29.083Z - Filling 'anti body' into getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:20:29.211Z - Pressed Enter on getByRole('searchBox', { name: 'Submit' })
+[INFO] 2027-01-01T09:20:30.152Z - Text "/Products for ".*"/" is present on the page.
+Total product cards found: 15
+Catalog ID: BETHYL-A303-482
+Product URL: /products/primary-antibodies/rabbit-anti-pat1b-antibody/BETHYL-A303-482
+URL before product click: https://preprod.fortislife.com/search?query=anti+body
+URL after product click: https://preprod.fortislife.com/products/primary-antibodies/rabbit-anti-pat1b-antibody/BETHYL-A303-482
+PASS: Product BETHYL-A303-482 opened successfully.

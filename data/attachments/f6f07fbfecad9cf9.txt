@@ -1,0 +1,20 @@
+Promotion popup not present, continuing test...
+Cookie banner declined successfully
+[INFO] 2027-01-01T09:42:08.986Z - Clicking on Login Button
+[INFO] 2027-01-01T09:42:09.298Z - Clicking on Create Account Link
+[INFO] 2027-01-01T09:42:09.587Z - Clicking on First Name input
+[INFO] 2027-01-01T09:42:09.758Z - Pressed Tab on getByRole('textbox', { name: 'First Name' })
+[INFO] 2027-01-01T09:42:09.767Z - Typing 'John' into First Name input
+[INFO] 2027-01-01T09:42:09.939Z - Pressed Tab on getByRole('textbox', { name: 'First Name' })
+[INFO] 2027-01-01T09:42:09.942Z - Clicking on Last Name input
+[INFO] 2027-01-01T09:42:10.044Z - Pressed Tab on getByRole('textbox', { name: 'Last Name' })
+[INFO] 2027-01-01T09:42:10.048Z - Typing 'Doe' into Last Name input
+[INFO] 2027-01-01T09:42:10.171Z - Pressed Tab on getByRole('textbox', { name: 'Last Name' })
+[INFO] 2027-01-01T09:42:10.175Z - Clicking on Company, Institution or Organization input
+[INFO] 2027-01-01T09:42:10.307Z - Pressed Tab on getByRole('textbox', { name: 'Company, Institution or Organization' })
+[INFO] 2027-01-01T09:42:10.311Z - Typing 'Example Corp' into Company, Institution or Organization input
+[INFO] 2027-01-01T09:42:10.449Z - Pressed Tab on getByRole('textbox', { name: 'Company, Institution or Organization' })
+[INFO] 2027-01-01T09:42:10.452Z - Clicking on Email Address input
+[INFO] 2027-01-01T09:42:10.562Z - Pressed Tab on getByRole('textbox', { name: 'Email Address' })
+[INFO] 2027-01-01T09:42:10.566Z - Typing 'john.doe@example.com' into Email Address input
+[INFO] 2027-01-01T09:42:10.713Z - Pressed Tab on getByRole('textbox', { name: 'Email Address' })

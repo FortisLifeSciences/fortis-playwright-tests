@@ -1,0 +1,4 @@
+Promotion popup not present, continuing test...
+Cookie banner declined successfully
+[INFO] 2027-01-01T09:41:53.743Z - Clicking on Login Button
+[INFO] 2027-01-01T09:41:54.070Z - Clicking on getByRole('button', { name: 'clos' })
